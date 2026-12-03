@@ -1,7 +1,11 @@
 /*
- *	Author:
- *  Date:
- * 	Collaborator(s): 
+ *	Author:Anthony Martin
+ *  Date:11/23/2026
+ * 	Collaborator(s): My bed which I will be in right after turning this in
+ * 
+ * 
+ * Bugged, difficulties 2 and 3 don't work for text and background colors
+ * fixed, had BG_ and BRIGHT_ in vars instead of in calling method
 */
 
 import java.util.*;
@@ -10,6 +14,14 @@ import pkg.*;
 class starter {
 	public static void main(String args[]) {
         Scanner sc = new Scanner(System.in);
+        String[] textColor=new String[Integer.MAX_VALUE/100];
+        String[] backgroundColor=new String[Integer.MAX_VALUE/100];
+        String[] word2=new String[Integer.MAX_VALUE/100];
+        String a="";
+        String b="";
+        int level=1;
+        String[] response=new String[Integer.MAX_VALUE/100];
+        boolean win=true;
         System.out.println("Please enter a difficulty level: 1, 2, or 3");
         int diff = sc.nextInt();
         sc.nextLine();
@@ -24,18 +36,43 @@ class starter {
         */
 
         //  Given the Colors class, use the following method calls to help this program.
-        Colors.print("Test 1");         // This prints out the value given without a new line   
-        Colors.println("Test 2");       // This prints out the value given then a new line
-        Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
-        Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
-        Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
-        Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
+        // Colors.print("Test 1");         // This prints out the value given without a new line   
+        // Colors.println("Test 2");       // This prints out the value given then a new line
+        // Colors.print("Test 3", "BRIGHT_Red");       // 2 String parameters: Value, Color of text
+        // Colors.println("Test 4", "BRIGHT_Red");     // 2 String parameters: Value, Color of text WITH a new line after
+        // Colors.print("Test 5", "BRIGHT_Red", "BG_Blue");         // 3 String parameters: Value, Color of text, Color of background
+        // Colors.println("Test 6", "BRIGHT_Red", "BG_Blue");       // 3 String parameters: Value, Color of text, Color of background WITH a new line after
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
         // Feel free to comment out the test code above when you start your assignment
 
         if(diff == 1){
-
+            while(win){            
+            System.out.println("The words are:");
+            for(int i=level; i>0; i--){
+            word2[i]=getColorWord();
+            Colors.println(word2[i]);
+            }
+            delay(5);
+            System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEnter the words you saw on seperate lines");        
+            for(int i=level; i>0; i--){
+                response[i]=sc.nextLine();
+            }
+            for(int i=level; i>0; i--){
+                if(!(response[i].equals(word2[i]))){
+                    win=false;
+                    break;
+                }
+                }
+                if(win){
+                    level++;
+                    System.out.println("You got it right! Moving on to level "+level);
+                }
+                else{
+                    win=false;
+                    System.out.println("You didnt get it right.");
+                }
+            }
             /*
                 Difficulty level 1:
                     The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
@@ -61,6 +98,68 @@ class starter {
 
         }
         else if(diff == 2){
+            while(win){
+            int random2=(int)(Math.random()*2)+1;
+            if(random2==1){
+                a="words";
+            }
+            else{
+                a="text colors";
+            }
+            System.out.println("The words are:");
+            for(int i=level; i>0; i--){
+            word2[i]=getColorWord();
+            textColor[i]=getColorWord();
+            Colors.println(word2[i], "BRIGHT_"+textColor[i]);
+            }
+            delay(5);
+            System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEnter the "+a+" you saw on seperate lines");        
+            if(a.equals("words")){
+            for(int i=level; i>0; i--){
+                response[i]=sc.nextLine();
+            }
+                for(int i=level; i>0; i--){
+                if(!(response[i].equals(word2[i]))){
+                    win=false;
+                    break;
+                }
+                }
+                if(win){
+                    level++;
+                    System.out.println("You got it right! Moving on to level "+level);
+                }
+                else{
+                    win=false;
+                    System.out.println("You didnt get it right.");
+                }
+            }
+            else{
+            for(int i=level; i>0; i--){
+                response[i]=sc.nextLine();
+            }
+                for(int i=level; i>0; i--){
+                if(!(response[i].equals(textColor[i]))){
+                    win=false;
+                    break;
+                }
+                }
+                if(win){
+                    level++;
+                    System.out.println("You got it right! Moving on to level "+level);
+                }
+                else{
+                    win=false;
+                    System.out.println("You didnt get it right.");
+                }
+            }
+            
+            }
+            
+            }
+
+
+            
+            
             /*
                 Difficulty level 2:
                     This should act the same as difficulty level 1 with the following changes:
@@ -71,8 +170,85 @@ class starter {
             */
 
 
-        }
+        
         else if(diff == 3){
+            while(win){
+            int random=(int)(Math.random()*3)+1;
+            if(random==1){
+                b="words";
+            }
+            else if(random==2){
+                b="text colors";
+            }
+            else{
+                b="background colors";
+            }
+
+            System.out.println("The words are:");
+            for(int i=level; i>0; i--){
+            word2[i]=getColorWord();
+            backgroundColor[i]=getColorWord();
+            textColor[i]=getColorWord();
+            Colors.println(word2[i], "BRIGHT_"+textColor[i], "BG_"+backgroundColor[i]);
+            }
+            delay(5);
+            System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEnter the "+b+" you saw on seperate lines");        
+            for(int i=level; i>0; i--){
+                response[i]=sc.nextLine();
+            }
+            if(random==1){
+                for(int i=level; i>0; i--){
+                if(!(response[i].equals(word2[i]))){
+                    win=false;
+                    break;
+                }
+                }
+                if(win){
+                    level++;
+                    System.out.println("You got it right! Moving on to level "+level);
+                }
+                else{
+                    win=false;
+                    System.out.println("You didnt get it right.");
+                }
+            }
+            if(random==2){
+                for(int i=level; i>0; i--){
+                if(!(response[i].equals(textColor[i]))){
+                    win=false;
+                    break;
+                }
+                }
+                if(win){
+                    level++;
+                    System.out.println("You got it right! Moving on to level "+level);
+                }
+                else{
+                    win=false;
+                    System.out.println("You didnt get it right.");
+                }
+            }
+            if(random==3){
+                for(int i=level; i>0; i--){
+                if(!(response[i].equals(backgroundColor[i]))){
+                    win=false;
+                    break;
+                }
+                }
+                if(win){
+                    level++;
+                    System.out.println("You got it right! Moving on to level "+level);
+                }
+                else{
+                    win=false;
+                    System.out.println("You didnt get it right.");
+                }
+            }
+
+
+            
+            }
+            
             /*
                 Difficulty level 3:
                     This should act the same as difficulty level 2 with the following changes:
@@ -87,6 +263,7 @@ class starter {
         else {
             System.out.println("Wrong number, try again.");
         }
+    
     }
 
     // This method should take in a String array as a parameter and print out each element in the array.
