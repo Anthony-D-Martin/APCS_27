@@ -29,7 +29,62 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
-
-		
-	}
+        int strength=0;
+        int s1count=0;
+        int s2count=0;
+        int s3count=0;
+        for(int j=0; j<passwords.length-1; j++){
+        if(is8long(passwords, j)&&hasChars(passwords, j)){
+            strength=3;
+            s3count++;
+        }
+        else if(is8long(passwords, j)){
+            strength=1;
+            s1count++;
+        }
+        else if(hasChars(passwords, j)){
+            strength=2;
+            s2count++;
+        }
+        }
+        System.out.println((passwords.length-(s1count+s2count+s3count))+" strength 0 passwords");
+        System.out.println(s1count+" strength 1 passwords");
+        System.out.println(s2count+" strength 2 passwords");
+        System.out.println(s3count+" strength 3 passwords");    
+    }
+        public static boolean is8long(String[] arr, int i){
+            if(arr[i].length()>=8){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        public static boolean hasChars(String[] arr, int i){
+            if(arr[i].contains("!")){
+                return true;
+            }
+            else if(arr[i].contains("@")){
+                return true;
+            }
+            else if(arr[i].contains("#")){
+                return true;
+            }
+            else if(arr[i].contains("$")){
+                return true;
+            }
+            else if(arr[i].contains("%")){
+                return true;
+            }
+            else if(arr[i].contains("^")){
+                return true;
+            }
+            else if(arr[i].contains("&")){
+                return true;
+            }
+            else if(arr[i].contains("*")){
+                return true;
+            }
+                return false;
+        }
 }
